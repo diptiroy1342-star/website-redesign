@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academic Authenticity Validator</title>
+
+  <!-- ✅ Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Config for Animation -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            float: "float 3s ease-in-out infinite",
+            bounce: "bounce 1s infinite"
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(-10px)" }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Optional: blur effect background elements */
+    .glass {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500">
+
+  <!-- Floating background shapes (optional) -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+    <div class="absolute top-10 left-10 w-64 h-64 bg-white opacity-10 rounded-full animate-ping"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 bg-white opacity-10 rounded-full animate-pulse"></div>
+  </div>
+
+  <!-- Form Container -->
+  <div class="glass relative z-10 shadow-2xl rounded-xl p-8 max-w-xl w-full space-y-6 border border-white/20">
+    <h1 class="text-3xl font-bold text-center text-white animate-float drop-shadow-md">🎓 Academic Authenticity Validator</h1>
+    <p class="text-center text-white/90">"Validate originality of academic content"</p>
+
+    <form id="authForm" class="space-y-4">
+      <div>
+        <label for="fullName" class="block font-medium text-white">👤 Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required placeholder="Enter full name" class="w-full mt-1 p-2 border border-white/30 rounded-md bg-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/60">
+      </div>
+
+      <div>
+        <label for="aadhaar" class="block font-medium text-white">🆔 Aadhaar Number:</label>
+        <input type="text" id="aadhaar" name="aadhaar" required placeholder="Enter Aadhaar number" class="w-full mt-1 p-2 border border-white/30 rounded-md bg-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/60">
+      </div>
+
+      <div>
+        <label for="institution" class="block font-medium text-white">🏫 Institution:</label>
+        <input type="text" id="institution" name="institution" required placeholder="Enter institution name" class="w-full mt-1 p-2 border border-white/30 rounded-md bg-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/60">
+      </div>
+
+      <div>
+        <label for="textContent" class="block font-medium text-white">📝 Paste Text:</label>
+        <textarea id="textContent" name="textContent" rows="4" placeholder="Paste your academic content here" class="w-full mt-1 p-2 border border-white/30 rounded-md bg-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/60"></textarea>
+      </div>
+
+      <div class="text-center text-white font-semibold">— OR —</div>
+
+      <div>
+        <label for="fileUpload" class="block font-medium text-white">📄 Upload File:</label>
+        <input type="file" id="fileUpload" name="fileUpload" accept=".txt" class="w-full mt-1 border border-white/30 rounded-md bg-white/30 text-white file:border-none file:bg-white file:text-black file:rounded file:px-4 file:py-2">
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="w-full bg-white/80 hover:bg-white text-blue-700 font-semibold py-2 px-4 rounded-md animate-bounce transition-all duration-300">
+          🔍 Check Authenticity
+        </button>
+      </div>
+    </form>
+
+    <div id="result" class="mt-4 text-center text-white text-sm"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
